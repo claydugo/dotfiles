@@ -35,6 +35,7 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 ├── .aliases
 ├── .bashrc
 ├── .claude
+│   ├── CLAUDE.md
 │   ├── output-styles
 │   │   └── no-slop.md
 │   ├── settings.json
