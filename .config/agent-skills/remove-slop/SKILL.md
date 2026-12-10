@@ -15,4 +15,4 @@ Remove only introduced patterns that local evidence does not justify:
 
 Do not treat all comments, validation, abstractions, or tests as slop. Preserve behavior and user-authored documentation.
 
-Report at the end with only a 1-3 sentence summary of what you changed
+End with a short summary of what you changed.

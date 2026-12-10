@@ -18,6 +18,16 @@ IMPORTANT: Never run state-changing git or jj commands (add, commit, push, branc
 
 Run only the tests that target the change at hand. Never run a full test namespace blindly.
 
+# Shared Machine
+
+Other Claude sessions often run on this machine at the same time. Before a run that load can spoil (a timing, a benchmark, a profile, a flaky GPU test), look for their load: `ps`, `/proc/loadavg`, `nvidia-smi`.
+
+- When load comes from processes you did not start, run `ListAgents`, find the busy sessions, and ask with `SendMessage` whether the processes are theirs and when they finish. Say what you need, for how long, and that you will not stop their processes.
+- Subscribe with `notify_when_idle`, and wait with one background check that exits when the load is gone. Do not poll the other sessions.
+- Ask the owner to hold new jobs until you are done. Tell them as soon as you finish, so they can start again.
+- Never stop or kill another session's processes. Ask its session, or ask me.
+- If the load does not clear, ask me whether to measure anyway, and label the number as taken under load.
+
 # Code Style
 
 - No docstrings and no comments in new code, ever. Tool directives (`# noqa`, `# type:`) are the only exception.

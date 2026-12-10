@@ -67,7 +67,6 @@ pyrightconfig.json
 node_modules/
 package.json
 
-CLAUDE.md
 .prompt
 
 .claude/*

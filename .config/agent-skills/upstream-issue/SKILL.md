@@ -7,7 +7,7 @@ Goal: a maintainer reads the issue in under a minute, labels it actionable, and 
 
 ## Parent
 
-Spawn one subagent on the next lower model class with a fresh context. Give it this skill, the user's instructions, the blocked requirement, the environment, the failure evidence, and what you tried. Continue independent work. When it returns, run the acceptance checks yourself before you accept the case. The case does not resolve the parent blocker.
+When a usage error or an already-fixed defect settles the case in a few tool calls, settle it yourself. Otherwise the case needs clones, builds, and sweeps: hand it to one subagent on the next lower model class with a fresh context. Give it this skill, the user's instructions, the blocked requirement, the environment, the failure evidence, and what you tried. Continue independent work. When it returns, run the acceptance checks yourself before you accept the case. The case does not resolve the parent blocker.
 
 ## Case
 
