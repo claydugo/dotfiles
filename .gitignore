@@ -90,5 +90,6 @@ package.json
 .config/vale/styles/*
 !.config/vale/styles/Clay/
 !.config/vale/styles/config/
+.config/vale/styles/config/grammars/
 !.config/vale/styles/STE/
 !.config/vale/styles/STE/**
