@@ -73,6 +73,8 @@ package.json
 !.claude/CLAUDE.md
 !.claude/settings.json
 !.claude/statusline.sh
+!.claude/tmux-window-name.sh
+!.claude/local-marketplace/
 
 # IPython runtime state (only the startup script + __init__.py are tracked).
 .ipython/profile_default/history.sqlite

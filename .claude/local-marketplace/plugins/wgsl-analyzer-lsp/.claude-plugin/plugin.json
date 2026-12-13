@@ -1,0 +1,14 @@
+{
+  "name": "wgsl-analyzer-lsp",
+  "version": "0.0.0",
+  "description": "wgsl-analyzer language server for WGSL and WESL",
+  "lspServers": {
+    "wgsl-analyzer": {
+      "command": "${HOME}/.cargo/bin/wgsl-analyzer",
+      "extensionToLanguage": {
+        ".wgsl": "wgsl",
+        ".wesl": "wesl"
+      }
+    }
+  }
+}

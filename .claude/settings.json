@@ -105,7 +105,7 @@
     "hideVimModeIndicator": true
   },
   "enabledPlugins": {
-    "clangd-lsp@claude-plugins-official": true,
+    "clangd-lsp@claude-plugins-official": false,
     "lua-lsp@claude-plugins-official": false,
     "playwright@claude-plugins-official": false,
     "pyright-lsp@claude-plugins-official": false,
@@ -115,7 +115,16 @@
     "ty-lsp@local": true,
     "tsgo-lsp@local": true,
     "emmylua-lsp@local": true,
-    "bash-lsp@local": true
+    "bash-lsp@local": true,
+    "clangd-lsp@local": true
+  },
+  "extraKnownMarketplaces": {
+    "local": {
+      "source": {
+        "source": "directory",
+        "path": "~/.claude/local-marketplace"
+      }
+    }
   },
   "sandbox": {
     "enabled": false,

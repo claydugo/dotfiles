@@ -1,0 +1,44 @@
+{
+  "name": "local",
+  "owner": {
+    "name": "Clay Dugo"
+  },
+  "plugins": [
+    {
+      "name": "wgsl-analyzer-lsp",
+      "description": "wgsl-analyzer language server for WGSL and WESL",
+      "version": "0.0.0",
+      "source": "./plugins/wgsl-analyzer-lsp"
+    },
+    {
+      "name": "ty-lsp",
+      "description": "ty language server for Python",
+      "version": "0.0.0",
+      "source": "./plugins/ty-lsp"
+    },
+    {
+      "name": "tsgo-lsp",
+      "description": "TypeScript 7 native language server for TypeScript and JavaScript",
+      "version": "0.0.0",
+      "source": "./plugins/tsgo-lsp"
+    },
+    {
+      "name": "emmylua-lsp",
+      "description": "EmmyLua language server for Lua",
+      "version": "0.0.0",
+      "source": "./plugins/emmylua-lsp"
+    },
+    {
+      "name": "bash-lsp",
+      "description": "bash-language-server with shellcheck for shell scripts",
+      "version": "0.0.0",
+      "source": "./plugins/bash-lsp"
+    },
+    {
+      "name": "clangd-lsp",
+      "description": "clangd language server for C, C++, and CUDA",
+      "version": "0.0.0",
+      "source": "./plugins/clangd-lsp"
+    }
+  ]
+}

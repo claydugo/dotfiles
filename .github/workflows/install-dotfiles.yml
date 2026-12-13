@@ -144,6 +144,8 @@ jobs:
             test_symlink ~/.claude/skills/commitmsg "agent-skills/commitmsg"
             test_symlink ~/.claude/settings.json ".claude/settings.json"
             test_symlink ~/.claude/statusline.sh ".claude/statusline.sh"
+            test_symlink ~/.claude/tmux-window-name.sh ".claude/tmux-window-name.sh"
+            test_symlink ~/.claude/local-marketplace ".claude/local-marketplace"
             test_symlink ~/.config/nvim "nvim"
             test_symlink ~/.config/kitty "kitty"
             test_symlink ~/.config/starship.toml "starship.toml"
@@ -449,6 +451,8 @@ jobs:
           test_symlink ~/.claude/skills/commitmsg "agent-skills/commitmsg"
           test_symlink ~/.claude/settings.json ".claude/settings.json"
           test_symlink ~/.claude/statusline.sh ".claude/statusline.sh"
+          test_symlink ~/.claude/tmux-window-name.sh ".claude/tmux-window-name.sh"
+          test_symlink ~/.claude/local-marketplace ".claude/local-marketplace"
           test_symlink ~/.config/nvim "nvim"
           test_symlink ~/.config/kitty "kitty"
           test_symlink ~/.config/starship.toml "starship.toml"
@@ -678,6 +682,8 @@ jobs:
           test_link ~/.claude/skills/commitmsg "agent-skills/commitmsg"
           test_link ~/.claude/settings.json ".claude/settings.json"
           test_link ~/.claude/statusline.sh ".claude/statusline.sh"
+          test_link ~/.claude/tmux-window-name.sh ".claude/tmux-window-name.sh"
+          test_link ~/.claude/local-marketplace ".claude/local-marketplace"
           bash -n ~/.bashrc && echo "✓ .bashrc syntax valid"
 
       - name: Verify pixi tools

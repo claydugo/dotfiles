@@ -167,6 +167,21 @@ install_codex() {
     fi
 }
 
+setup_claude_plugins() {
+    local plugin
+    print_message "32" "Installing Claude Code plugins..."
+    CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 claude --setting-sources user -p /usage >/dev/null
+    jq -r '.enabledPlugins | to_entries[] | select(.value) | .key' "$HOME/dotfiles/.claude/settings.json" | tr -d '\r' |
+        while read -r plugin; do
+            claude plugin install "$plugin" >/dev/null
+        done
+}
+
+install_typescript() {
+    print_message "32" "Installing TypeScript with bun..."
+    bun add -g typescript
+}
+
 setup_codex() {
     local skill
     mkdir -p "$HOME/.codex" "$HOME/.agents/skills" "$HOME/.claude/skills"
@@ -287,7 +302,7 @@ if [ -f "$HOME/dotfiles/.condarc" ]; then
 fi
 
 mkdir -p "$HOME/.claude"
-for item in CLAUDE.md settings.json statusline.sh; do
+for item in CLAUDE.md settings.json statusline.sh tmux-window-name.sh local-marketplace; do
     link "$HOME/dotfiles/.claude/$item" "$HOME/.claude/$item"
 done
 setup_codex
@@ -369,6 +384,9 @@ common_cli_tools=(
     ty
     vale
     nodejs
+    bun
+    ruff
+    shellcheck
 )
 
 unix_cli_tools=(
@@ -399,8 +417,10 @@ setup_pixi_environment
 install_with_pixi_global "${global_cli_tools[@]}" || { print_message "31" "Failed to install global CLI tools"; exit 1; }
 setup_codex_config || { print_message "31" "Failed to configure Codex"; exit 1; }
 setup_vale || { print_message "31" "Failed to install Vale styles"; exit 1; }
+install_typescript || { print_message "31" "Failed to install TypeScript"; exit 1; }
 
 install_claude_code || { print_message "31" "Failed to install Claude Code"; exit 1; }
+setup_claude_plugins || { print_message "31" "Failed to install Claude Code plugins"; exit 1; }
 install_codex || { print_message "31" "Failed to install Codex"; exit 1; }
 
 if [ "$OS" != windows ]; then

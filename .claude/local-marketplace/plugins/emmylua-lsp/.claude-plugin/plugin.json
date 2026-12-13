@@ -1,0 +1,13 @@
+{
+  "name": "emmylua-lsp",
+  "version": "0.0.0",
+  "description": "EmmyLua language server for Lua",
+  "lspServers": {
+    "emmylua": {
+      "command": "${HOME}/.local/share/nvim/mason/bin/emmylua_ls",
+      "extensionToLanguage": {
+        ".lua": "lua"
+      }
+    }
+  }
+}

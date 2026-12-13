@@ -1,0 +1,20 @@
+{
+  "name": "bash-lsp",
+  "version": "0.0.0",
+  "description": "bash-language-server with shellcheck for shell scripts",
+  "lspServers": {
+    "bash": {
+      "command": "${HOME}/.local/share/nvim/mason/bin/bash-language-server",
+      "args": [
+        "start"
+      ],
+      "env": {
+        "SHELLCHECK_ARGUMENTS": "-e SC1090 -e SC1091"
+      },
+      "extensionToLanguage": {
+        ".sh": "shellscript",
+        ".bash": "shellscript"
+      }
+    }
+  }
+}

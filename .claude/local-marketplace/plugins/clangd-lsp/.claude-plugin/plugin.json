@@ -1,0 +1,27 @@
+{
+  "name": "clangd-lsp",
+  "version": "0.0.0",
+  "description": "clangd language server for C, C++, and CUDA",
+  "lspServers": {
+    "clangd": {
+      "command": "${HOME}/.local/share/nvim/mason/bin/clangd",
+      "args": [
+        "--background-index"
+      ],
+      "extensionToLanguage": {
+        ".c": "c",
+        ".h": "c",
+        ".cc": "cpp",
+        ".cpp": "cpp",
+        ".cxx": "cpp",
+        ".C": "cpp",
+        ".hh": "cpp",
+        ".hpp": "cpp",
+        ".hxx": "cpp",
+        ".H": "cpp",
+        ".cu": "cuda",
+        ".cuh": "cuda"
+      }
+    }
+  }
+}
