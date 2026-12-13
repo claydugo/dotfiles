@@ -19,7 +19,7 @@ flowchart LR
     B --> C[Install terminal<br>Kitty / WezTerm]
     C --> D[Install Pixi]
     D --> E[pixi global install<br>CLI tools]
-    E --> F[NVM + Node<br>Claude Code + Codex]
+    E --> F[Claude Code + Codex]
     F --> G[Neovim: restore plugins,<br>Treesitter parsers, Mason LSPs]
 ```
 
@@ -36,8 +36,6 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 ├── .bashrc
 ├── .claude
 │   ├── CLAUDE.md
-│   ├── output-styles
-│   │   └── no-slop.md
 │   ├── settings.json
 │   └── statusline.sh
 ├── .config
@@ -104,15 +102,16 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 │   │   │       ├── lsp.lua
 │   │   │       ├── markdown.lua
 │   │   │       ├── mini.lua
-│   │   │       ├── noice.lua
 │   │   │       ├── overshoulder.lua
+│   │   │       ├── pick.lua
 │   │   │       ├── showtime.lua
-│   │   │       ├── telescope.lua
 │   │   │       ├── tip_of_my_buffer.lua
 │   │   │       ├── tokyonight.lua
 │   │   │       └── treesitter.lua
 │   │   └── spell
 │   │       └── en.utf-8.add
+│   ├── ribbon
+│   │   └── config.toml
 │   ├── starship.toml
 │   ├── vale
 │   │   ├── .vale.ini
@@ -164,7 +163,8 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 ├── scripts
 │   ├── bootstrap.sh
 │   ├── generate_readme.sh
-│   └── install_google_sans_code.sh
+│   ├── install_google_sans_code.sh
+│   └── prune-worktrees
 ├── selene.toml
 └── vim.yml
 ```
@@ -195,6 +195,7 @@ Installed by `scripts/bootstrap.sh` via [`pixi global`](https://pixi.sh/latest/g
 | [`tree-sitter-cli`](https://prefix.dev/channels/conda-forge/packages/tree-sitter-cli) | ✅ | ✅ | ✅ |
 | [`ty`](https://prefix.dev/channels/conda-forge/packages/ty) | ✅ | ✅ | ✅ |
 | [`vale`](https://prefix.dev/channels/conda-forge/packages/vale) | ✅ | ✅ | ✅ |
+| [`nodejs`](https://prefix.dev/channels/conda-forge/packages/nodejs) | ✅ | ✅ | ✅ |
 | [`jq`](https://prefix.dev/channels/conda-forge/packages/jq) | ✅ | ✅ | — |
 | [`bash`](https://prefix.dev/channels/conda-forge/packages/bash) | ✅ | ✅ | — |
 | [`git`](https://prefix.dev/channels/conda-forge/packages/git) | ✅ | ✅ | — |
@@ -205,15 +206,12 @@ Installed by `scripts/bootstrap.sh` via [`pixi global`](https://pixi.sh/latest/g
 | [`unzip`](https://prefix.dev/channels/conda-forge/packages/unzip) | ✅ | ✅ | — |
 | [`fastfetch`](https://prefix.dev/channels/conda-forge/packages/fastfetch) | ✅ | ✅ | — |
 | [`xclip`](https://prefix.dev/channels/conda-forge/packages/xclip) | ✅ | — | — |
-| [`fswatch`](https://prefix.dev/channels/conda-forge/packages/fswatch) | ✅ | — | — |
 | [`gifski`](https://prefix.dev/channels/conda-forge/packages/gifski) | ✅ | — | — |
 | [`zig`](https://prefix.dev/channels/conda-forge/packages/zig) | — | — | ✅ |
-| [`fnm`](https://prefix.dev/channels/conda-forge/packages/fnm) | — | — | ✅ |
 | [`ninja`](https://prefix.dev/channels/conda-forge/packages/ninja) | — | — | ✅ |
 
 ### Other
 - [Pixi](https://pixi.sh/)
-- [NVM](https://github.com/nvm-sh/nvm) (Linux/macOS) / [fnm](https://github.com/Schniz/fnm) (Windows)
 - [Claude Code](https://code.claude.com/docs/en/overview)
 - [Codex](https://learn.chatgpt.com/docs)
 - [Kitty](https://sw.kovidgoyal.net/kitty/) (Linux/macOS) / [WezTerm](https://wezterm.org/) (Windows)
@@ -222,7 +220,7 @@ Installed by `scripts/bootstrap.sh` via [`pixi global`](https://pixi.sh/latest/g
 ## Neovim
 
 <details>
-<summary>Plugins (26, managed by <a href="https://neovim.io/doc/user/pack.html#vim.pack">vim.pack</a>)</summary>
+<summary>Plugins (18, managed by <a href="https://neovim.io/doc/user/pack.html#vim.pack">vim.pack</a>)</summary>
 
 - [luvit-meta](https://github.com/Bilal2453/luvit-meta) by `Bilal2453`
 - [browsher.nvim](https://github.com/claydugo/browsher.nvim) by `claydugo`
@@ -231,22 +229,14 @@ Installed by `scripts/bootstrap.sh` via [`pixi global`](https://pixi.sh/latest/g
 - [tip_of_my_buffer.nvim](https://github.com/claydugo/tip_of_my_buffer.nvim) by `claydugo`
 - [mini.nvim](https://github.com/echasnovski/mini.nvim) by `echasnovski`
 - [lazydev.nvim](https://github.com/folke/lazydev.nvim) by `folke`
-- [noice.nvim](https://github.com/folke/noice.nvim) by `folke`
 - [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) by `folke`
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) by `lewis6991`
 - [mason.nvim](https://github.com/mason-org/mason.nvim) by `mason-org`
 - [markdown.nvim](https://github.com/MeanderingProgrammer/markdown.nvim) by `MeanderingProgrammer`
-- [nui.nvim](https://github.com/MunifTanjim/nui.nvim) by `MunifTanjim`
 - [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) by `neovim`
-- [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) by `nvim-lua`
-- [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) by `nvim-telescope`
-- [telescope-ui-select.nvim](https://github.com/nvim-telescope/telescope-ui-select.nvim) by `nvim-telescope`
-- [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) by `nvim-telescope`
-- [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) by `nvim-tree`
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) by `nvim-treesitter`
 - [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) by `nvim-treesitter`
 - [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) by `rafamadriz`
-- [nvim-notify](https://github.com/rcarriga/nvim-notify) by `rcarriga`
 - [blink.cmp](https://github.com/saghen/blink.cmp) by `saghen`
 - [tree-sitter-wesl](https://github.com/webgpu-tools/tree-sitter-wesl) by `webgpu-tools`
 - [nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag) by `windwp`
