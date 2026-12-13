@@ -18,7 +18,8 @@ vim.o.updatetime = 300
 vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.opt.shortmess:append("S")
-vim.opt.shortmess:append("WIcC")
+vim.opt.shortmess:append("WIcCsF")
+vim.o.report = 10000
 
 vim.o.autowrite = true
 vim.o.modeline = false
@@ -147,6 +148,7 @@ if vim.g.vscode then
   vim.o.cmdheight = 3
 else
   vim.o.cmdheight = 0
+  require("vim._core.ui2").enable({ msg = { targets = "msg" } })
 end
 
 vim.cmd([[

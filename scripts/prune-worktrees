@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+import argparse
+import pathlib
+import subprocess
+import time
+
+
+def git(directory, *arguments):
+    return subprocess.run(
+        ["git", "-C", str(directory), *arguments],
+        capture_output=True,
+        text=True,
+    )
+
+
+def worktrees(repository):
+    entries = []
+    current = {}
+    for line in git(repository, "worktree", "list", "--porcelain").stdout.splitlines():
+        if not line:
+            if current:
+                entries.append(current)
+            current = {}
+            continue
+        key, _, value = line.partition(" ")
+        current[key] = value
+    if current:
+        entries.append(current)
+    return entries[1:]
+
+
+def idle_days(path):
+    git_directory = pathlib.Path(git(path, "rev-parse", "--absolute-git-dir").stdout.strip())
+    candidates = [git_directory / "logs" / "HEAD", git_directory / "HEAD"]
+    newest = max(candidate.stat().st_mtime for candidate in candidates if candidate.exists())
+    return (time.time() - newest) / 86400
+
+
+def verdict(entry, minimum_days):
+    path = pathlib.Path(entry["worktree"])
+    if not path.is_dir():
+        return "prune", "directory missing"
+    if "locked" in entry:
+        return "keep", "locked by a session"
+    days = idle_days(path)
+    if days < minimum_days:
+        return "keep", f"active {days:.1f} days ago"
+    if git(path, "status", "--porcelain", "--untracked-files=normal").stdout.strip():
+        return "keep", "uncommitted changes"
+    if "detached" in entry:
+        reachable = git(path, "for-each-ref", "--contains", "HEAD", "--count=1", "refs/heads", "refs/remotes").stdout.strip()
+        if not reachable:
+            return "keep", "detached commits on no branch"
+    return "remove", f"clean, idle {days:.0f} days"
+
+
+def size_bytes(path):
+    result = subprocess.run(["du", "-sb", str(path)], capture_output=True, text=True)
+    return int(result.stdout.split()[0]) if result.returncode == 0 else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Remove clean, idle git worktrees. Branches and commits stay.")
+    parser.add_argument("repositories", nargs="*", default=["."])
+    parser.add_argument("--days", type=float, default=3)
+    parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--sizes", action="store_true")
+    arguments = parser.parse_args()
+
+    removed_bytes = 0
+    for repository in arguments.repositories:
+        root = git(repository, "rev-parse", "--show-toplevel").stdout.strip()
+        if not root:
+            print(f"{repository}: not a git repository")
+            continue
+        print(root)
+        for entry in worktrees(root):
+            action, reason = verdict(entry, arguments.days)
+            branch = entry.get("branch", "detached").removeprefix("refs/heads/")
+            size = size_bytes(entry["worktree"]) if arguments.sizes and action == "remove" else 0
+            size_text = f" {size / 1e9:.1f} GB" if size else ""
+            print(f"  {action:6} {pathlib.Path(entry['worktree']).name} [{branch}] {reason}{size_text}")
+            if action == "remove":
+                removed_bytes += size
+                if arguments.apply:
+                    result = git(root, "worktree", "remove", entry["worktree"])
+                    if result.returncode != 0:
+                        print(f"    failed: {result.stderr.strip()}")
+        if arguments.apply:
+            git(root, "worktree", "prune")
+    if arguments.sizes:
+        print(f"reclaimable before hardlink sharing: {removed_bytes / 1e9:.1f} GB")
+    if not arguments.apply:
+        print("dry run: pass --apply to remove")
+
+
+if __name__ == "__main__":
+    main()

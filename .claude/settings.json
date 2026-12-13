@@ -3,7 +3,11 @@
   "env": {
     "GH_CONFIG_DIR": "/home/clay/.config/gh-claude"
   },
-  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "permissions": {
     "allow": [
       "Read(//home/clay/**)",
@@ -12,9 +16,6 @@
       "LS(//home/clay/**)",
       "WebSearch",
       "WebFetch(domain:*)",
-      "TodoWrite(*)",
-      "BashOutput(*)",
-      "KillBash(*)",
       "ExitPlanMode(*)"
     ],
     "deny": [
@@ -95,9 +96,12 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "head"
+  },
   "statusLine": {
     "type": "command",
-    "command": "~/dotfiles/.claude/statusline.sh",
+    "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon; exec ~/dotfiles/.claude/statusline.sh",
     "hideVimModeIndicator": true
   },
   "enabledPlugins": {
@@ -107,9 +111,9 @@
     "pyright-lsp@claude-plugins-official": false,
     "qt-development-skills@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "wgsl-analyzer-lsp@local": true
+    "wgsl-analyzer-lsp@local": true,
+    "ty-lsp@local": true
   },
-  "outputStyle": "No slop",
   "sandbox": {
     "enabled": false,
     "autoAllowBashIfSandboxed": true,
@@ -173,6 +177,7 @@
   "theme": "dark",
   "editorMode": "vim",
   "verbose": false,
+  "idleCompaction": false,
   "switchModelsOnFlag": false,
   "remoteControlAtStartup": true,
   "crossSessionInbound": "accept",

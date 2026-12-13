@@ -181,13 +181,11 @@ jobs:
             claude --version && echo "✓ claude code"
           '
 
-      - name: Verify NVM + Node
+      - name: Verify Node
         run: |
           su - clay -c '
-            export NVM_DIR="$HOME/.local/share/nvm"
-            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+            export PATH="$HOME/.pixi/bin:$PATH"
             set -eo pipefail
-            nvm --version && echo "✓ nvm"
             node_version=$(node --version)
             if [[ "$node_version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
               echo "✓ node $node_version"
@@ -257,14 +255,6 @@ jobs:
               echo "✓ Mason packages ($mason_count packages)"
             else
               echo "✗ Mason directory not found"
-              exit 1
-            fi
-
-            FZF_LIB=~/.local/share/nvim/site/pack/core/opt/telescope-fzf-native.nvim/build/libfzf.so
-            if [ -f "$FZF_LIB" ]; then
-              echo "✓ telescope-fzf-native built"
-            else
-              echo "✗ telescope-fzf-native build failed (missing $FZF_LIB)"
               exit 1
             fi
 
@@ -366,8 +356,6 @@ jobs:
 
           su - clay -c '
             export PATH="$HOME/.pixi/bin:$PATH"
-            export NVM_DIR="$HOME/.local/share/nvm"
-            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
             echo "| pixi | $(pixi --version 2>/dev/null || echo "N/A") |"
             echo "| nvim | $(nvim --version 2>/dev/null | head -1 || echo "N/A") |"
             echo "| node | $(node --version 2>/dev/null || echo "N/A") |"
@@ -711,7 +699,8 @@ jobs:
           jj --version && echo "✓ jujutsu"
           hyperfine --version && echo "✓ hyperfine"
           zig version && echo "✓ zig"
-          fnm --version && echo "✓ fnm"
+          node --version && echo "✓ node"
+          npm --version && echo "✓ npm"
           claude --version && echo "✓ claude code"
 
       - name: Verify nvim setup
@@ -750,13 +739,6 @@ jobs:
             echo "✓ Mason packages ($mason_count)"
           else
             echo "⚠ Mason directory not found"
-          fi
-
-          FZF_DLL=~/.local/share/nvim-data/site/pack/core/opt/telescope-fzf-native.nvim/build/libfzf.dll
-          if [ -f "$FZF_DLL" ]; then
-            echo "✓ telescope-fzf-native built"
-          else
-            echo "⚠ telescope-fzf-native not built (telescope falls back to its Lua sorter; needs MSVC)"
           fi
 
           # Git Bash ships /usr/bin/timeout (MSYS coreutils) — use it directly.

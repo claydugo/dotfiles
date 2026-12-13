@@ -1,8 +1,7 @@
 ---
 name: rebase
 allowed-tools: Bash(git fetch:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git branch:*), Bash(git rev-parse:*), Bash(git merge-base:*), Bash(git rebase:*), Bash(git stash:*), Bash(git add:*), Bash(git checkout --ours:*), Bash(git checkout --theirs:*)
-description: Cleanly rebase the current branch onto main
-disable-model-invocation: true
+description: Cleanly rebase the current branch onto main. Use when I ask to rebase onto main or current main.
 ---
 
 ## Context

@@ -128,6 +128,8 @@ function M.config()
       hex_color = require("mini.hipatterns").gen_highlighter.hex_color(),
     },
   })
+  require("mini.icons").setup()
+  require("mini.icons").mock_nvim_web_devicons()
   require("mini.trailspace").setup()
   require("mini.statusline").setup({
     content = { active = statusline_active },

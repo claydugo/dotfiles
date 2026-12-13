@@ -73,7 +73,6 @@ package.json
 !.claude/CLAUDE.md
 !.claude/settings.json
 !.claude/statusline.sh
-!.claude/output-styles/
 
 # IPython runtime state (only the startup script + __init__.py are tracked).
 .ipython/profile_default/history.sqlite
@@ -93,3 +92,5 @@ package.json
 .config/vale/styles/config/grammars/
 !.config/vale/styles/STE/
 !.config/vale/styles/STE/**
+
+**/.claude/settings.local.json

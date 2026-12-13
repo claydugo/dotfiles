@@ -12,21 +12,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
   callback = function(ev)
     local name = ev.data.spec.name
     local kind = ev.data.kind
-    if name == "telescope-fzf-native.nvim" and (kind == "install" or kind == "update") then
-      if vim.fn.has("win32") == 1 then
-        vim.fn.mkdir(vim.fs.joinpath(ev.data.path, "build"), "p")
-        local result = vim
-          .system(
-            { "zig", "cc", "-target", "native-windows-gnu", "-shared", "-O3", "src/fzf.c", "-o", "build/libfzf.dll" },
-            { cwd = ev.data.path }
-          )
-          :wait()
-        assert(result.code == 0, result.stderr)
-      else
-        local result = vim.system({ "make" }, { cwd = ev.data.path }):wait()
-        assert(result.code == 0, result.stderr)
-      end
-    elseif name == "nvim-treesitter" and kind == "update" then
+    if name == "nvim-treesitter" and kind == "update" then
       vim.schedule(function()
         if not ev.data.active then
           vim.cmd.packadd("nvim-treesitter")
@@ -71,9 +57,8 @@ load("treesitter")
 load("mini")
 load("markdown")
 load("gitsigns")
-load("telescope")
+load("pick")
 load("dropbar")
-load("noice")
 load("lazydev")
 load("showtime")
 load("browsher")

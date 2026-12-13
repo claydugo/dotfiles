@@ -91,7 +91,7 @@ setup_windows_elevated() {
     cat > "$tmp" <<PS1
 \$ErrorActionPreference = "Continue"
 New-ItemProperty -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock" -Name AllowDevelopmentWithoutDevLicense -PropertyType DWord -Value 1 -Force | Out-Null
-\$paths = @("\$env:USERPROFILE\\.pixi","\$env:USERPROFILE\\.local\\share\\nvim-data","\$env:USERPROFILE\\.local\\state","\$env:USERPROFILE\\.cache","\$env:USERPROFILE\\dotfiles","\$env:USERPROFILE\\AppData\\Roaming\\fnm")
+\$paths = @("\$env:USERPROFILE\\.pixi","\$env:USERPROFILE\\.local\\share\\nvim-data","\$env:USERPROFILE\\.local\\state","\$env:USERPROFILE\\.cache","\$env:USERPROFILE\\dotfiles")
 foreach (\$p in \$paths) { Add-MpPreference -ExclusionPath \$p -ErrorAction SilentlyContinue }
 New-ItemProperty -Path "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWord -Force | Out-Null
 Set-Content -Path "$(cygpath -w "$sentinel")" -Value "ok"
@@ -116,30 +116,6 @@ install_winget() {
     print_message "32" "Installing $name via winget..."
     winget install --silent --accept-package-agreements --accept-source-agreements --id "$id" >/dev/null 2>&1 ||
         print_message "33" "$name winget install failed (install it manually if needed)."
-}
-
-install_nvm() {
-    print_message "32" "Installing NVM (Node Version Manager)..."
-    export NVM_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/nvm"
-    if [ ! -s "$NVM_DIR/nvm.sh" ]; then
-        mkdir -p "$NVM_DIR"
-        download_and_execute "https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh"
-    else
-        print_message "34" "NVM is already installed."
-    fi
-    # shellcheck source=/dev/null
-    [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-    command -v node >/dev/null 2>&1 || nvm install --lts
-}
-
-install_node_windows() {
-    print_message "32" "Setting up Node via fnm..."
-    if command -v fnm >/dev/null 2>&1; then
-        fnm install --lts || true
-        fnm default lts-latest || true
-    else
-        print_message "33" "fnm not found; skipping Node setup."
-    fi
 }
 
 install_pixi() {
@@ -311,7 +287,7 @@ if [ -f "$HOME/dotfiles/.condarc" ]; then
 fi
 
 mkdir -p "$HOME/.claude"
-for item in CLAUDE.md output-styles settings.json statusline.sh; do
+for item in CLAUDE.md settings.json statusline.sh; do
     link "$HOME/dotfiles/.claude/$item" "$HOME/.claude/$item"
 done
 setup_codex
@@ -392,6 +368,7 @@ common_cli_tools=(
     tree-sitter-cli
     ty
     vale
+    nodejs
 )
 
 unix_cli_tools=(
@@ -406,9 +383,9 @@ unix_cli_tools=(
     fastfetch
 )
 
-linux_cli_tools=(xclip fswatch gifski)
+linux_cli_tools=(xclip gifski)
 
-windows_cli_tools=(zig fnm ninja)
+windows_cli_tools=(zig ninja)
 
 global_cli_tools=("${common_cli_tools[@]}")
 case "$OS" in
@@ -422,12 +399,6 @@ setup_pixi_environment
 install_with_pixi_global "${global_cli_tools[@]}" || { print_message "31" "Failed to install global CLI tools"; exit 1; }
 setup_codex_config || { print_message "31" "Failed to configure Codex"; exit 1; }
 setup_vale || { print_message "31" "Failed to install Vale styles"; exit 1; }
-
-if [ "$OS" = windows ]; then
-    install_node_windows || print_message "33" "Node setup via fnm failed (continuing)."
-else
-    install_nvm || { print_message "31" "Failed to install NVM"; exit 1; }
-fi
 
 install_claude_code || { print_message "31" "Failed to install Claude Code"; exit 1; }
 install_codex || { print_message "31" "Failed to install Codex"; exit 1; }
@@ -451,10 +422,6 @@ if ! is_ci; then
 fi
 
 print_message "32" "Setting up Neovim plugins..."
-if [ "$OS" = windows ] && command -v fnm >/dev/null 2>&1; then
-    # Put the fnm-managed node on PATH so mason can install npm-based servers.
-    eval "$(fnm env)" 2>/dev/null || true
-fi
 # Installs missing plugins only. Update with <leader>l.
 nvim --headless +qa
 
