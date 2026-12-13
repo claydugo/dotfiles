@@ -67,6 +67,9 @@ function M.config()
       local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
       if client.name == "ty" then
         vim.lsp.semantic_tokens.enable(false, { client_id = args.data.client_id })
+      elseif client.name == "tsc" then
+        client.server_capabilities.documentFormattingProvider = false
+        client.server_capabilities.documentRangeFormattingProvider = false
       elseif client.name == "ruff" then
         client.server_capabilities.hoverProvider = false
         vim.lsp.semantic_tokens.enable(false, { client_id = args.data.client_id })
@@ -172,6 +175,7 @@ function M.config()
     ty = "ty",
     ruff = "ruff",
     biome = "biome",
+    tsc = "tsc",
     harper_ls = "harper-ls",
     vale_ls = "vale-ls",
     bashls = "bash-language-server",

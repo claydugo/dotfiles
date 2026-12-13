@@ -106,13 +106,16 @@
   },
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": false,
     "playwright@claude-plugins-official": false,
     "pyright-lsp@claude-plugins-official": false,
     "qt-development-skills@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "wgsl-analyzer-lsp@local": true,
-    "ty-lsp@local": true
+    "ty-lsp@local": true,
+    "tsgo-lsp@local": true,
+    "emmylua-lsp@local": true,
+    "bash-lsp@local": true
   },
   "sandbox": {
     "enabled": false,
