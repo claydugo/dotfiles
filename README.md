@@ -28,7 +28,7 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 </details>
 
 <details>
-<summary>Structure (104 tracked files)</summary>
+<summary>Structure (112 tracked files)</summary>
 
 ```
 .
@@ -36,8 +36,31 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 ├── .bashrc
 ├── .claude
 │   ├── CLAUDE.md
+│   ├── local-marketplace
+│   │   ├── .claude-plugin
+│   │   │   └── marketplace.json
+│   │   └── plugins
+│   │       ├── bash-lsp
+│   │       │   └── .claude-plugin
+│   │       │       └── plugin.json
+│   │       ├── clangd-lsp
+│   │       │   └── .claude-plugin
+│   │       │       └── plugin.json
+│   │       ├── emmylua-lsp
+│   │       │   └── .claude-plugin
+│   │       │       └── plugin.json
+│   │       ├── tsgo-lsp
+│   │       │   └── .claude-plugin
+│   │       │       └── plugin.json
+│   │       ├── ty-lsp
+│   │       │   └── .claude-plugin
+│   │       │       └── plugin.json
+│   │       └── wgsl-analyzer-lsp
+│   │           └── .claude-plugin
+│   │               └── plugin.json
 │   ├── settings.json
-│   └── statusline.sh
+│   ├── statusline.sh
+│   └── tmux-window-name.sh
 ├── .config
 │   ├── .ripgreprc
 │   ├── agent-hooks
@@ -196,6 +219,9 @@ Installed by `scripts/bootstrap.sh` via [`pixi global`](https://pixi.sh/latest/g
 | [`ty`](https://prefix.dev/channels/conda-forge/packages/ty) | ✅ | ✅ | ✅ |
 | [`vale`](https://prefix.dev/channels/conda-forge/packages/vale) | ✅ | ✅ | ✅ |
 | [`nodejs`](https://prefix.dev/channels/conda-forge/packages/nodejs) | ✅ | ✅ | ✅ |
+| [`bun`](https://prefix.dev/channels/conda-forge/packages/bun) | ✅ | ✅ | ✅ |
+| [`ruff`](https://prefix.dev/channels/conda-forge/packages/ruff) | ✅ | ✅ | ✅ |
+| [`shellcheck`](https://prefix.dev/channels/conda-forge/packages/shellcheck) | ✅ | ✅ | ✅ |
 | [`jq`](https://prefix.dev/channels/conda-forge/packages/jq) | ✅ | ✅ | — |
 | [`bash`](https://prefix.dev/channels/conda-forge/packages/bash) | ✅ | ✅ | — |
 | [`git`](https://prefix.dev/channels/conda-forge/packages/git) | ✅ | ✅ | — |
@@ -243,7 +269,7 @@ Installed by `scripts/bootstrap.sh` via [`pixi global`](https://pixi.sh/latest/g
 
 </details>
 
-**Treesitter parsers:** `python`, `lua`, `wgsl`, `wesl`, `cuda`, `rust`, `c`, `bash`, `html`, `markdown`, `markdown_inline`, `json`, `toml`, `yaml`, `jinja`, `jinja_inline`, `qmldir`, `luadoc`, `desktop`, `ssh_config`, `git_config`, `git_rebase`, `gitattributes`, `gitcommit`, `gitignore`
+**Treesitter parsers:** `python`, `lua`, `wgsl`, `wesl`, `cuda`, `rust`, `c`, `bash`, `html`, `typescript`, `css`, `markdown`, `markdown_inline`, `json`, `toml`, `yaml`, `jinja`, `jinja_inline`, `qmldir`, `luadoc`, `desktop`, `ssh_config`, `git_config`, `git_rebase`, `gitattributes`, `gitcommit`, `gitignore`
 
 **Mason packages:** `biome`, `harper-ls`, `vale-ls`, `bash-language-server`, `copilot-language-server`, `emmylua_ls`, `rust-analyzer`, `shellcheck`, `wgsl-analyzer@nightly`, `clangd`, `taplo`, `yaml-language-server`
 
