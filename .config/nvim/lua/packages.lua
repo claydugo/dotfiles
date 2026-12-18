@@ -10,6 +10,8 @@ M.treesitter = {
   "c",
   "bash",
   "html",
+  "typescript",
+  "css",
   "markdown",
   "markdown_inline",
   "json",

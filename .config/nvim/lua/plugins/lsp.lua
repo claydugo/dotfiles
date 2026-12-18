@@ -32,22 +32,11 @@ function M.config()
       if not ok then
         return
       end
-      local missing = {}
-      for _, pkg_name in ipairs(require("packages").mason) do
-        local package_name, version = require("mason-core.package").Parse(pkg_name)
-        local pkg_ok, package = pcall(registry.get_package, package_name)
-        if not pkg_ok or not package:is_installed() or (version and package:get_installed_version() ~= version) then
-          table.insert(missing, pkg_name)
-        end
-      end
-      if #missing == 0 then
-        return
-      end
       registry.refresh(function()
-        for _, pkg_name in ipairs(missing) do
+        for _, pkg_name in ipairs(require("packages").mason) do
           local package_name, version = require("mason-core.package").Parse(pkg_name)
           local pkg_ok, package = pcall(registry.get_package, package_name)
-          if pkg_ok and (not package:is_installed() or (version and package:get_installed_version() ~= version)) then
+          if pkg_ok and package:get_installed_version() ~= (version or package:get_latest_version()) then
             package:install({ version = version })
           end
         end
@@ -131,13 +120,6 @@ function M.config()
   -- keeps both, so clangd picks utf-8 and disagrees with every other client
   vim.lsp.config("clangd", {
     capabilities = { offsetEncoding = { "utf-16" } },
-  })
-
-  vim.lsp.config("biome", {
-    workspace_required = false,
-    root_dir = function(bufnr, on_dir)
-      on_dir(vim.fs.root(bufnr, { "biome.json", "biome.jsonc", ".git" }))
-    end,
   })
 
   -- lspconfig sends the full nightly version string ("0.13.0-dev+g..."),
