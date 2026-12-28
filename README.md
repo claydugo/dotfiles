@@ -28,7 +28,7 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 </details>
 
 <details>
-<summary>Structure (112 tracked files)</summary>
+<summary>Structure (103 tracked files)</summary>
 
 ```
 .
