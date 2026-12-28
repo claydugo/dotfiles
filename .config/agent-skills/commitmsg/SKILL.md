@@ -8,9 +8,11 @@ disable-model-invocation: true
 
 ## Context
 
-- Status: !`git status --short 2>/dev/null || jj status`
-- Recent log: !`git log --oneline -15 2>/dev/null || jj log -n 15`
-- Diff: !`git rev-parse --git-dir >/dev/null 2>&1 && { git diff --cached --quiet 2>/dev/null && git diff || git diff --cached; } || jj diff --git`
+Run these read-only commands first:
+
+- Status: `git status --short 2>/dev/null || jj status`
+- Recent log: `git log --oneline -15 2>/dev/null || jj log -n 15`
+- Diff: `git rev-parse --git-dir >/dev/null 2>&1 && { git diff --cached --quiet 2>/dev/null && git diff || git diff --cached; } || jj diff --git`
 
 Extra context from me: $ARGUMENTS
 

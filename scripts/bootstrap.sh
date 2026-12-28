@@ -153,20 +153,6 @@ install_claude_code() {
     return "$install_status"
 }
 
-install_codex() {
-    print_message "32" "Installing Codex..."
-    export PATH="$HOME/.local/bin:$PATH"
-    if command -v codex >/dev/null 2>&1; then
-        codex update || print_message "33" "Codex update failed (continuing)."
-        return 0
-    fi
-    if [ "$OS" = windows ]; then
-        OS=Windows_NT powershell -NoProfile -Command "\$env:Path = \"\$env:SystemRoot\System32;\$env:Path\"; irm https://chatgpt.com/codex/install.ps1 | iex"
-    else
-        download_and_execute "https://chatgpt.com/codex/install.sh"
-    fi
-}
-
 setup_claude_plugins() {
     local plugin
     print_message "32" "Installing Claude Code plugins..."
@@ -182,26 +168,17 @@ install_typescript() {
     bun add -g typescript
 }
 
-setup_codex() {
-    local skill
-    mkdir -p "$HOME/.codex" "$HOME/.agents/skills" "$HOME/.claude/skills"
-    link "$HOME/dotfiles/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
-    link "$HOME/dotfiles/.config/agent-hooks/codex.json" "$HOME/.codex/hooks.json"
-    for skill in commitmsg deepen interview jj luaist pythonista rebase remove-slop rustacean upstream-issue upstream-triage; do
-        link "$HOME/dotfiles/.config/agent-skills/$skill" "$HOME/.agents/skills/$skill"
-        link "$HOME/dotfiles/.config/agent-skills/$skill" "$HOME/.claude/skills/$skill"
+setup_agents() {
+    local skill_dir skill
+    mkdir -p "$HOME/.claude/skills" "$HOME/.gemini" "$HOME/.agents/skills"
+    link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+    link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+    for skill_dir in "$HOME/dotfiles/.config/agent-skills"/*/; do
+        [ -d "$skill_dir" ] || continue
+        skill=$(basename "$skill_dir")
+        link "${skill_dir%/}" "$HOME/.agents/skills/$skill"
+        link "${skill_dir%/}" "$HOME/.claude/skills/$skill"
     done
-}
-
-setup_codex_config() {
-    if [ ! -f "$HOME/.codex/config.toml" ]; then
-        cp "$HOME/dotfiles/.config/codex/config.toml" "$HOME/.codex/config.toml"
-        return 0
-    fi
-    pixi exec --spec 'python>=3.11' -- python \
-        "$HOME/dotfiles/.config/codex/merge_config.py" \
-        "$HOME/dotfiles/.config/codex/config.toml" \
-        "$HOME/.codex/config.toml"
 }
 
 setup_vale() {
@@ -302,10 +279,10 @@ if [ -f "$HOME/dotfiles/.condarc" ]; then
 fi
 
 mkdir -p "$HOME/.claude"
-for item in CLAUDE.md settings.json statusline.sh tmux-window-name.sh local-marketplace; do
+for item in settings.json statusline.sh tmux-window-name.sh local-marketplace; do
     link "$HOME/dotfiles/.claude/$item" "$HOME/.claude/$item"
 done
-setup_codex
+setup_agents
 
 for item in "$HOME/dotfiles/.config"/*; do
     base_item=$(basename "$item")
@@ -415,13 +392,11 @@ esac
 install_pixi || { print_message "31" "Failed to install Pixi"; exit 1; }
 setup_pixi_environment
 install_with_pixi_global "${global_cli_tools[@]}" || { print_message "31" "Failed to install global CLI tools"; exit 1; }
-setup_codex_config || { print_message "31" "Failed to configure Codex"; exit 1; }
 setup_vale || { print_message "31" "Failed to install Vale styles"; exit 1; }
 install_typescript || { print_message "31" "Failed to install TypeScript"; exit 1; }
 
 install_claude_code || { print_message "31" "Failed to install Claude Code"; exit 1; }
 setup_claude_plugins || { print_message "31" "Failed to install Claude Code plugins"; exit 1; }
-install_codex || { print_message "31" "Failed to install Codex"; exit 1; }
 
 if [ "$OS" != windows ]; then
     setup_modern_bash

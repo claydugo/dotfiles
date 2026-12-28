@@ -67,10 +67,7 @@ pyrightconfig.json
 node_modules/
 package.json
 
-.prompt
-
 .claude/*
-!.claude/CLAUDE.md
 !.claude/settings.json
 !.claude/statusline.sh
 !.claude/tmux-window-name.sh

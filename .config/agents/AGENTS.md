@@ -37,10 +37,10 @@ Use the Mac for osx-arm64 builds and tests. Non-interactive shells on the Mac la
 
 # Shared Machine
 
-Other Claude sessions often run on this machine at the same time. Before a run that load can spoil (a timing, a benchmark, a profile, a flaky GPU test), look for their load: `ps`, `/proc/loadavg`, `nvidia-smi`.
+Other agent sessions often run on this machine at the same time. Before a run that load can spoil (a timing, a benchmark, a profile, a flaky GPU test), look for their load: `ps`, `/proc/loadavg`, `nvidia-smi`.
 
-- When load comes from processes you did not start, run `ListAgents`, find the busy sessions, and ask with `SendMessage` whether the processes are theirs and when they finish. Say what you need, for how long, and that you will not stop their processes.
-- Subscribe with `notify_when_idle`, and wait with one background check that exits when the load is gone. Do not poll the other sessions.
+- When load comes from processes you did not start, use cross-session messaging tools if available (`ListAgents`, `SendMessage`) to find the busy sessions and ask whether the processes are theirs and when they finish. Say what you need, for how long, and that you will not stop their processes.
+- When `notify_when_idle` is available, subscribe with it and wait with one background check that exits when the load is gone. Do not poll the other sessions.
 - Ask the owner to hold new jobs until you are done. Tell them as soon as you finish, so they can start again.
 - Never stop or kill another session's processes. Ask its session, or ask me.
 - If the load does not clear, ask me whether to measure anyway, and label the number as taken under load.
@@ -69,6 +69,7 @@ Short declarative sentences. No em-dashes as connectors: use periods, commas, co
 - When a task leaves room for interpretation on shared surfaces (schemas, shared dialogs, architecture), identify the specific decisions and ask instead of picking the broadest interpretation.
 - When my constraints conflict, ask which one wins. Surface the technical constraint plainly with the option space instead of iterating guesses.
 - Don't make non-obvious behavioral changes unasked (e.g. promoting warnings to errors). Propose them instead.
+- Before work that will take over an hour, size it to the smallest version that answers my actual question, and first run the cheapest test that could show it won't work. If that test or the time you set fails, stop and tell me; hours spent on an over-scoped build are the most costly mistake for me, and earlier work is not a reason to continue.
 
 # When to Ask
 

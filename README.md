@@ -19,7 +19,7 @@ flowchart LR
     B --> C[Install terminal<br>Kitty / WezTerm]
     C --> D[Install Pixi]
     D --> E[pixi global install<br>CLI tools]
-    E --> F[Claude Code + Codex]
+    E --> F[Claude Code]
     F --> G[Neovim: restore plugins,<br>Treesitter parsers, Mason LSPs]
 ```
 
@@ -35,7 +35,6 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 ├── .aliases
 ├── .bashrc
 ├── .claude
-│   ├── CLAUDE.md
 │   ├── local-marketplace
 │   │   ├── .claude-plugin
 │   │   │   └── marketplace.json
@@ -63,36 +62,19 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 │   └── tmux-window-name.sh
 ├── .config
 │   ├── .ripgreprc
-│   ├── agent-hooks
-│   │   └── codex.json
 │   ├── agent-skills
 │   │   ├── commitmsg
 │   │   │   └── SKILL.md
 │   │   ├── deepen
 │   │   │   └── SKILL.md
-│   │   ├── interview
-│   │   │   └── SKILL.md
-│   │   ├── jj
-│   │   │   └── SKILL.md
-│   │   ├── luaist
-│   │   │   └── SKILL.md
-│   │   ├── pythonista
-│   │   │   └── SKILL.md
 │   │   ├── rebase
-│   │   │   └── SKILL.md
-│   │   ├── remove-slop
-│   │   │   └── SKILL.md
-│   │   ├── rustacean
 │   │   │   └── SKILL.md
 │   │   ├── upstream-issue
 │   │   │   └── SKILL.md
 │   │   └── upstream-triage
 │   │       └── SKILL.md
-│   ├── codex
-│   │   ├── config.toml
-│   │   ├── merge_config.py
-│   │   └── tests
-│   │       └── test_merge_config.py
+│   ├── agents
+│   │   └── AGENTS.md
 │   ├── jj
 │   │   └── config.toml
 │   ├── kitty
@@ -165,6 +147,9 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 │   └── wristslap
 │       ├── README.md
 │       └── config.toml
+├── .gemini
+│   └── antigravity-cli
+│       └── settings.json
 ├── .gitattributes
 ├── .gitconfig
 ├── .gitignore
@@ -239,7 +224,6 @@ Installed by `scripts/bootstrap.sh` via [`pixi global`](https://pixi.sh/latest/g
 ### Other
 - [Pixi](https://pixi.sh/)
 - [Claude Code](https://code.claude.com/docs/en/overview)
-- [Codex](https://learn.chatgpt.com/docs)
 - [Kitty](https://sw.kovidgoyal.net/kitty/) (Linux/macOS) / [WezTerm](https://wezterm.org/) (Windows)
 - [Google Sans Code Nerd Font](https://github.com/AliApg/GoogleSansCode-Nerd)
 

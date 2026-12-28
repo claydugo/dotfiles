@@ -1,0 +1,15 @@
+{
+  "colorScheme": "tokyo night",
+  "permissions": {
+    "v2Migrated": true
+  },
+  "trustedWorkspaces": [
+    "/home/clay/",
+    "/home/clay/projects/ramona/python-owl",
+    "/home/clay/projects/ramona/owl_clones/po_clone1",
+    "/home/clay/dotfiles"
+  ],
+  "editorMode": "vim",
+  "vimInsertFirst": true,
+  "toolPermission": "always-proceed"
+}

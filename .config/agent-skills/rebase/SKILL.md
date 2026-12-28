@@ -6,11 +6,13 @@ description: Cleanly rebase the current branch onto main. Use when I ask to reba
 
 ## Context
 
-- Current branch: !`git branch --show-current`
-- Status: !`git status --short`
-- Upstream main: !`git rev-parse --abbrev-ref origin/main 2>/dev/null || echo "no origin/main — use local main"`
-- Ahead of main: !`git log --oneline main..HEAD | head -20`
-- Behind main: !`git log --oneline HEAD..main | head -20`
+Run these read-only commands first:
+
+- Current branch: `git branch --show-current`
+- Status: `git status --short`
+- Upstream main: `git rev-parse --abbrev-ref origin/main 2>/dev/null || echo "no origin/main — use local main"`
+- Ahead of main: `git log --oneline main..HEAD | head -20`
+- Behind main: `git log --oneline HEAD..main | head -20`
 
 ## Task
 

@@ -16,7 +16,25 @@
       "LS(//home/clay/**)",
       "WebSearch",
       "WebFetch(domain:*)",
-      "ExitPlanMode(*)"
+      "ExitPlanMode(*)",
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "Agent",
+      "Skill",
+      "TaskStop",
+      "SendMessage",
+      "Monitor",
+      "mcp__claude-artifacts",
+      "mcp__claude_ai_Claude_Docs",
+      "mcp__easel",
+      "Edit(//tmp/**)",
+      "Read(//tmp/**)"
     ],
     "deny": [
       "Bash(gh auth:*)",
@@ -120,10 +138,12 @@
     },
     "claude-opus-4-7": {
       "autoCompactWindow": "auto"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "medium"
     }
   },
   "autoCompactWindow": 700000,
-  "advisorModel": "fable",
   "companyAnnouncements": [
     "https://github.com/claydugo/dotfiles"
   ],

@@ -46,7 +46,6 @@ Rebuild all three executables from the local project:
 cargo install --path "$HOME/projects/wristslap" --locked --root "$HOME/.local"
 ```
 
-Codex uses `.config/agent-hooks/codex.json`, which calls `~/.local/bin/wristslap`.
 Subsequent hook calls use the rebuilt executable.
 The build embeds the current strict preset.
 
