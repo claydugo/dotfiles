@@ -170,9 +170,11 @@ install_typescript() {
 
 setup_agents() {
     local skill_dir skill
-    mkdir -p "$HOME/.claude/skills" "$HOME/.gemini" "$HOME/.agents/skills"
+    mkdir -p "$HOME/.claude/skills" "$HOME/.gemini/config" "$HOME/.agents/skills"
     link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
     link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+    link "$HOME/dotfiles/.gemini/config/hooks.json" "$HOME/.gemini/config/hooks.json"
+    link "$HOME/dotfiles/.gemini/config/tmux-state.sh" "$HOME/.gemini/config/tmux-state.sh"
     for skill_dir in "$HOME/dotfiles/.config/agent-skills"/*/; do
         [ -d "$skill_dir" ] || continue
         skill=$(basename "$skill_dir")

@@ -1,0 +1,42 @@
+{
+  "tmux-state": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./tmux-state.sh",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./tmux-state.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./tmux-state.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./tmux-state.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}
