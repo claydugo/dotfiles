@@ -47,12 +47,68 @@
     ]
   },
   "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion|ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "AskUserQuestion|ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
             "command": "setsid -f ~/dotfiles/.claude/tmux-window-name.sh >/dev/null 2>&1 </dev/null; exit 0"
+          },
+          {
+            "type": "command",
+            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
           }
         ]
       }

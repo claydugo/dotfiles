@@ -56,3 +56,5 @@
 *.flac  binary
 *.ogg   binary
 *.webm  binary
+
+.gemini/antigravity-cli/settings.json filter=agy-settings

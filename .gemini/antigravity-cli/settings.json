@@ -1,15 +1,21 @@
 {
+  "agentMode": "accept-edits",
+  "allowNonWorkspaceAccess": true,
+  "altScreenMode": "always",
   "colorScheme": "tokyo night",
+  "editor": "vim",
+  "editorMode": "vim",
+  "notifications": true,
   "permissions": {
     "v2Migrated": true
   },
-  "trustedWorkspaces": [
-    "/home/clay/",
-    "/home/clay/projects/ramona/python-owl",
-    "/home/clay/projects/ramona/owl_clones/po_clone1",
-    "/home/clay/dotfiles"
-  ],
-  "editorMode": "vim",
-  "vimInsertFirst": true,
-  "toolPermission": "always-proceed"
+  "sharedServer": "attach",
+  "showTips": false,
+  "statusLine": {
+    "type": "command",
+    "command": "/home/clay/.cargo/bin/ribbon",
+    "enabled": true
+  },
+  "toolPermission": "always-proceed",
+  "vimInsertFirst": true
 }

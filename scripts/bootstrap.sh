@@ -170,11 +170,13 @@ install_typescript() {
 
 setup_agents() {
     local skill_dir skill
-    mkdir -p "$HOME/.claude/skills" "$HOME/.gemini/config" "$HOME/.agents/skills"
+    mkdir -p "$HOME/.claude/skills" "$HOME/.gemini/config" "$HOME/.gemini/antigravity-cli" "$HOME/.agents/skills" "$HOME/.codex" "$HOME/.pi/agent"
     link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
     link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+    link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
+    link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
     link "$HOME/dotfiles/.gemini/config/hooks.json" "$HOME/.gemini/config/hooks.json"
-    link "$HOME/dotfiles/.gemini/config/tmux-state.sh" "$HOME/.gemini/config/tmux-state.sh"
+    link "$HOME/dotfiles/.gemini/antigravity-cli/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
     for skill_dir in "$HOME/dotfiles/.config/agent-skills"/*/; do
         [ -d "$skill_dir" ] || continue
         skill=$(basename "$skill_dir")
@@ -411,6 +413,8 @@ fi
 if ! is_ci; then
     print_message "32" "Configuring git remotes for dotfiles..."
     cd "$HOME/dotfiles"
+    git config filter.agy-settings.clean "jq 'del(.trustedWorkspaces)'"
+    git config filter.agy-settings.required true
     git config remote.origin.url git@github.com:claydugo/dotfiles.git
     git config remote.gitlab.url git@gitlab.com:claydugo/dotfiles.git
     git config remote.gitlab.fetch "+refs/heads/*:refs/remotes/gitlab/*"

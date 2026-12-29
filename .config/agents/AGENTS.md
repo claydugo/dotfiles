@@ -14,6 +14,8 @@ Never use pip to install, upgrade, or uninstall anything. Use pixi for env manag
 
 IMPORTANT: Never run state-changing git or jj commands (add, commit, push, branch ops) unless I ask in that conversation. Read-only git is fine. After making changes, stop and report; at most mention they're ready to commit.
 
+Never add attribution trailers or "Generated with" lines to commit messages, PRs, or MRs.
+
 # Testing
 
 Run only the tests that target the change at hand. Never run a full test namespace blindly.

@@ -1,1 +1,14 @@
 theme = "power"
+lines = [
+  ["session", "git", "pr", "diff", "fill", "clock", "spend", "host", "load"],
+  ["model", "context", "cache", "fill", "week", "five", "vim"],
+]
+colors = "tokyo-night"
+
+[segments.load]
+type = "command"
+command = "cut -d' ' -f1 /proc/loadavg"
+cache_seconds = 10
+timeout_milliseconds = 100
+format = "[load {output|min:12}](bold hot)"
+priority = 88
