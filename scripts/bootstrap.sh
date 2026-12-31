@@ -170,10 +170,9 @@ install_typescript() {
 
 setup_agents() {
     local skill_dir skill
-    mkdir -p "$HOME/.claude/skills" "$HOME/.gemini/config" "$HOME/.gemini/antigravity-cli" "$HOME/.agents/skills" "$HOME/.codex" "$HOME/.pi/agent"
+    mkdir -p "$HOME/.claude/skills" "$HOME/.gemini/config" "$HOME/.gemini/antigravity-cli" "$HOME/.agents/skills" "$HOME/.pi/agent"
     link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
     link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/AGENTS.md"
-    link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
     link "$HOME/dotfiles/.config/agents/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
     link "$HOME/dotfiles/.gemini/config/hooks.json" "$HOME/.gemini/config/hooks.json"
     link "$HOME/dotfiles/.gemini/antigravity-cli/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"

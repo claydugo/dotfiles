@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+            "command": "[ -x ~/.cargo/bin/chyron ] && exec ~/.cargo/bin/chyron tmux-state; printf '{}\\n'"
           }
         ]
       }
@@ -63,7 +63,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+            "command": "[ -x ~/.cargo/bin/chyron ] && exec ~/.cargo/bin/chyron tmux-state; printf '{}\\n'"
           }
         ]
       }
@@ -74,7 +74,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+            "command": "[ -x ~/.cargo/bin/chyron ] && exec ~/.cargo/bin/chyron tmux-state; printf '{}\\n'"
           }
         ]
       }
@@ -84,7 +84,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+            "command": "[ -x ~/.cargo/bin/chyron ] && exec ~/.cargo/bin/chyron tmux-state; printf '{}\\n'"
           }
         ]
       }
@@ -98,7 +98,7 @@
           },
           {
             "type": "command",
-            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+            "command": "[ -x ~/.cargo/bin/chyron ] && exec ~/.cargo/bin/chyron tmux-state; printf '{}\\n'"
           }
         ]
       }
@@ -108,7 +108,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon tmux-state; printf '{}\\n'"
+            "command": "[ -x ~/.cargo/bin/chyron ] && exec ~/.cargo/bin/chyron tmux-state; printf '{}\\n'"
           }
         ]
       }
@@ -119,7 +119,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "[ -x ~/.cargo/bin/ribbon ] && exec ~/.cargo/bin/ribbon; exec ~/dotfiles/.claude/statusline.sh",
+    "command": "[ -x ~/.cargo/bin/chyron ] && exec ~/.cargo/bin/chyron; exec ~/dotfiles/.claude/statusline.sh",
     "hideVimModeIndicator": true
   },
   "enabledPlugins": {
