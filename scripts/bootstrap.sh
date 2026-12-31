@@ -413,6 +413,7 @@ if ! is_ci; then
     print_message "32" "Configuring git remotes for dotfiles..."
     cd "$HOME/dotfiles"
     git config filter.agy-settings.clean "jq 'del(.trustedWorkspaces)'"
+    git config filter.agy-settings.smudge cat
     git config filter.agy-settings.required true
     git config remote.origin.url git@github.com:claydugo/dotfiles.git
     git config remote.gitlab.url git@gitlab.com:claydugo/dotfiles.git
