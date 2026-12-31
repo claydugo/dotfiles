@@ -28,7 +28,7 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 </details>
 
 <details>
-<summary>Structure (105 tracked files)</summary>
+<summary>Structure (104 tracked files)</summary>
 
 ```
 .
@@ -151,8 +151,7 @@ Supports Linux, macOS, and Windows (MSYS2/Git Bash); OS-specific steps are skipp
 │   ├── antigravity-cli
 │   │   └── settings.json
 │   └── config
-│       ├── hooks.json
-│       └── tmux-state.sh
+│       └── hooks.json
 ├── .gitattributes
 ├── .gitconfig
 ├── .gitignore
